@@ -5,7 +5,7 @@ DISTNAME =	deadman-${V}
 
 CATEGORIES =	sysutils
 
-HOMEPAGE =	https://github.com/ableyjoe/deadman
+HOMEPAGE =	https://github.com/strandkip/deadman
 
 MAINTAINER =	Joe Abley <jabley@strandkip.nl>
 
@@ -17,6 +17,6 @@ WANTLIB =	c
 
 DEBUG_PACKAGES =	${BUILD_PACKAGES}
 
-SITES =		https://github.com/ableyjoe/deadman/releases/download/v${V}/
+SITES =		https://github.com/strandkip/deadman/releases/download/v${V}/
 
 .include <bsd.port.mk>

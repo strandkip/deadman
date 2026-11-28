@@ -13,29 +13,43 @@ A dead man's switch for OpenBSD, built from the base system: httpd(8) and
 slowcgi(8) take the pings, cron(8) runs the checks, sendmail(8) (smtpd)
 sends the mail. It was written to replace healthchecks.io for the
 author's own jobs, starting with proton-firesafe
-(github.com/ableyjoe/proton-firesafe), whose `HEARTBEAT_URL` points at it.
-It should feel like part of OpenBSD: small, readable C in style(9),
+(github.com/strandkip/proton-firesafe), whose `HEARTBEAT_URL` points at
+it. It should feel like part of OpenBSD: small, readable C in style(9),
 pledge and unveil throughout, mdoc manual pages, `bsd.prog.mk`, and a
 security argument that fits in a paragraph.
+
+Its home is github.com/strandkip/deadman. It moved there from
+github.com/ableyjoe/deadman in November 2026; the old address still
+works, release downloads included, and gives the same files.
 
 The author's deployment, in use since November 2026: OpenBSD 8.0 on
 amd64, a host that already runs httpd with acme-client certificates
 (renewed from `/etc/daily.local`) and smtpd with dovecot, with the ping
 URLs on their own name, a CNAME for that host, DNS only. It runs 1.1,
 from the package built from `port/`, in `_deadman`'s crontab. Its first
-check is proton-firesafe's daily run on a Mac, with a period and grace of
-a day each. The author runs commands on it himself: an agent cannot reach it,
-so give commands to type, one step at a time, and ask for their output.
-He uses ksh and doas. Tokens are capabilities: never put a real one, or
-the author's ping URLs, in the repository.
+check is proton-firesafe's daily run on a Mac, with a period and grace
+of a day each. The author runs commands on it himself: an agent cannot
+reach it, so give the exact commands to type and ask for their output,
+one thing at a time, since several requests at once leave it unclear
+which earlier steps still matter. He uses ksh and doas, and is the
+only user with a shell account on that host. He also has a second
+OpenBSD 8 machine, kept for testing so that the production host is left
+to its real work: try new builds there first. Tokens are capabilities:
+never put a real one, or the author's ping URLs, in the repository.
 
 `port/` is an OpenBSD port, `sysutils/deadman`. The author submitted it,
 at 1.1, to ports@openbsd.org on 16 November 2026 ("NEW:
 sysutils/deadman"), saying plainly that it and deadman were written with
 an AI assistant: OpenBSD's project leader has said the project cannot
-accept AI-generated code, though there is no written policy. Bring
-reviewers' comments back to this file. See "Releases, and the port"
-below.
+accept AI-generated code (The Register, 13 October 2026), though there
+is no written policy. The mail also said that the code had been put
+through hostile reviews modelled on OpenBSD contributors' own, and
+pointed at the repository. The port sent had `HOMEPAGE` and `SITES` at
+github.com/ableyjoe/deadman, which redirects; `port/` now names
+github.com/strandkip/deadman, so a revised port sent to the thread
+would carry that. On ports@, a week or two of silence is usually met
+with a short "ping" in reply to one's own thread. Bring reviewers'
+comments back to this file. See "Releases, and the port" below.
 
 ## Files
 
@@ -190,6 +204,16 @@ And some things about the surroundings:
   any signature over those headers is spoilt by the rewriting. deadman
   writes every address in full, so its signatures survive; SPF covers
   the rest.
+- rspamd signs with the key of the sender's registrable domain by
+  default (`use_esld`), so the host's key is for its parent domain; with
+  that domain's relaxed `adkim`, it can sign mail from any address there.
+  The SPF record, checked strictly (`aspf=s`), covers the host's own name
+  alone. The order that worked: the key's DNS record first, then rspamd,
+  then `listen on socket filter rspamd`, then tests.
+- An SPF record added after mail had been refused took effect only once
+  the provider's resolver forgot its earlier "no such record", up to the
+  zone's SOA minimum, 30 minutes there. Wait that long before
+  concluding that a DNS fix has not worked.
 
 ## Releases, and the port
 
@@ -241,7 +265,9 @@ Building the port, as on the author's host for v1.0 (OpenBSD 8.0, with
 - `make install` passes `TRUSTED_PKG_PATH` through doas, which a rule
   without `keepenv` or `setenv` drops, so `pkg_add` refuses the unsigned
   package and says it cannot find it. `doas pkg_add -D unsigned
-  /usr/ports/packages/amd64/all/deadman-V.tgz` works.
+  /usr/ports/packages/amd64/all/deadman-V.tgz` works. A doas rule with
+  `setenv { TRUSTED_PKG_PATH }` would let `make install`, and the
+  framework's installs of dependencies it builds, work as intended.
 - To replace an installed version with a newer package file, use
   `pkg_add -r -D unsigned FILE`. `-u` takes the names of installed
   packages and looks for them on `PKG_PATH`, so given a file it says
@@ -317,6 +343,30 @@ comparing the answers with small models of what each should accept. It
 found the overflow in `parse_duration` that 1.1 fixed. It needs python3
 and gcc: `python3 tests/fuzz.py . /tmp/deadman-fuzz 6000 4000`.
 
+Before 1.1, the code had a defensive review of the kind ports@ gives:
+
+- The tests pass under gcc's address and undefined-behaviour
+  sanitizers. clang's analyser and gcc's `-fanalyzer` report nothing.
+  cppcheck's one remark, that `checks = reallocarray(checks, ...)` leaks
+  if it fails, does not apply, since `err()` exits; base uses the same
+  idiom. Leave it.
+- style(9): static prototypes at the top of each program (userland
+  wants them; only the kernel may rely on definition order), no function
+  call in an initialiser, `continue;` for an empty loop body, `__dead` on
+  functions that do not return.
+- Fuzzing, with `tests/fuzz.py`, found the overflow in `parse_duration`.
+  A read-through found nothing else: ping files are made with
+  `O_NOFOLLOW | O_EXCL`, every `lstat` checks for a regular file, a
+  check's name cannot contain `/` or start with `.`, so its state file
+  stays in its directory, nothing can put a line break into a mail
+  header, and the time arithmetic stays well inside 64 bits.
+- Considered and left: pledging at the very top of `main`, before the
+  privilege drop. It would add a path that runs only as root, which the
+  tests never exercise, so a missing promise there would first show up
+  as deadman killed in use.
+- Left for a later release: a comment in `deadman.cgi.c` saying why it
+  needs `rpath` (see "Learnt on OpenBSD").
+
 Every behaviour change gets tests. A bug fix gets a test that fails
 without the fix. When adding tests, break the code on purpose and check
 that they notice: tests that pass against broken code are no tests. Mind
@@ -327,6 +377,16 @@ it into `head`, say) leaves its mutant in place.
 ## Conventions
 
 - C in style(9). Warnings stay clean with the flags in the Makefiles.
+- Shell, in anything new: two-space indents, no tabs; `do` on its own
+  line under `for`; in `case`, each pattern on its own line with its
+  commands indented below it, `;;` on a line of its own, and a blank line
+  between arms. `tests/run-tests.sh` predates this, with four-space
+  indents.
+- No perl. Where a tool is needed, awk, and only what the original,
+  POSIX awk accepts: nothing gawk-only. `tests/fuzz.py`, in Python, is an
+  optional extra.
+- In anything written for the author to send as himself, such as mail
+  to ports@ or release notes, one space after a full stop.
 - British English in the manual and in mail; plain words; no Latin
   plurals for English words.
 - Keep README.md and the manual pages in step with the code in the same

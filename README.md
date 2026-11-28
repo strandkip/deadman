@@ -73,7 +73,7 @@ On OpenBSD, as root where it says `doas`:
    yet, and makes `/var/www/deadman` and `/var/db/deadman`:
 
    ```sh
-   git clone https://github.com/ableyjoe/deadman
+   git clone https://github.com/strandkip/deadman
    cd deadman
    make
    doas make install
