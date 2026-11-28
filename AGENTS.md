@@ -48,8 +48,11 @@ pointed at the repository. The port sent had `HOMEPAGE` and `SITES` at
 github.com/ableyjoe/deadman, which redirects; `port/` now names
 github.com/strandkip/deadman, so a revised port sent to the thread
 would carry that. On ports@, a week or two of silence is usually met
-with a short "ping" in reply to one's own thread. Bring reviewers'
-comments back to this file. See "Releases, and the port" below.
+with a short "ping" in reply to one's own thread. No one had replied by
+28 November, when the author sent one, saying that the repository had
+moved and offering a port with `HOMEPAGE` and `SITES` updated. Bring
+reviewers' comments back to this file. See "Releases, and the port"
+below.
 
 ## Files
 
