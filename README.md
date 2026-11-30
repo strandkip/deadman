@@ -223,4 +223,7 @@ changing it.
 
 ## Licence
 
-ISC; see [LICENSE](LICENSE).
+ISC; see [LICENSE](LICENSE). The code was written mostly with an AI
+model. It is not settled whether copyright applies to such code. Where
+it does, these are the terms, and where it does not, nothing restricts
+its use: the end of LICENSE says so.
