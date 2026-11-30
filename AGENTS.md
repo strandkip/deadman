@@ -58,8 +58,8 @@ restriction, and that the real risk is someone else's code turning up
 by accident. 1.2, on 30 November, answers it: `LICENCE` (renamed from
 `LICENSE`) ends with a paragraph claiming no rights in any part not
 protected by copyright, as strandkip/conventions decision 0010 has it,
-and nothing else changed but licence headers. Bring reviewers' comments
-back to this file. See "Releases, and the port"
+and every licence header says the same; nothing else changed. Bring
+reviewers' comments back to this file. See "Releases, and the port"
 below.
 
 ## Files
