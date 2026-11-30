@@ -1,6 +1,6 @@
 COMMENT =	send mail when jobs stop checking in
 
-V =		1.1
+V =		1.2
 DISTNAME =	deadman-${V}
 
 CATEGORIES =	sysutils
