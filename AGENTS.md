@@ -50,8 +50,16 @@ github.com/strandkip/deadman, so a revised port sent to the thread
 would carry that. On ports@, a week or two of silence is usually met
 with a short "ping" in reply to one's own thread. No one had replied by
 28 November, when the author sent one, saying that the repository had
-moved and offering a port with `HOMEPAGE` and `SITES` updated. Bring
-reviewers' comments back to this file. See "Releases, and the port"
+moved and offering a port with `HOMEPAGE` and `SITES` updated. On 29
+November Stuart Henderson replied that code written with AI may have no
+copyright, so the ISC grant might be void and `PERMIT_PACKAGE` could
+not be Yes; Jim Lippard answered that no copyright means no
+restriction, and that the real risk is someone else's code turning up
+by accident. 1.2, on 30 November, answers it: `LICENCE` (renamed from
+`LICENSE`) ends with a paragraph claiming no rights in any part not
+protected by copyright, as strandkip/conventions decision 0010 has it,
+and nothing else changed but licence headers. Bring reviewers' comments
+back to this file. See "Releases, and the port"
 below.
 
 ## Files
