@@ -203,10 +203,12 @@ the files and directories, and `/etc/deadman.conf`. Its README, in
 ## Testing
 
 ```sh
-make test
+make test                 # with BSD make, as on OpenBSD
+sh tests/run-tests.sh     # anywhere else
 ```
 
-The tests build both programs with `-DDEADMAN_TESTING`, which lets the
+The Makefiles are for BSD make, so on Linux, whose make is GNU make,
+run the script itself. The tests build both programs with `-DDEADMAN_TESTING`, which lets the
 environment set their directories and the time, and run them through
 simulated days, with a stand-in for sendmail. They need only a C compiler
 and a shell. On OpenBSD, the programs run under `pledge` and `unveil` as
