@@ -208,10 +208,10 @@ sh tests/run-tests.sh     # anywhere else
 ```
 
 The Makefiles are for BSD make, so on Linux, whose make is GNU make,
-run the script itself. The tests build both programs with `-DDEADMAN_TESTING`, which lets the
-environment set their directories and the time, and run them through
-simulated days, with a stand-in for sendmail. They need only a C compiler
-and a shell. On OpenBSD, the programs run under `pledge` and `unveil` as
+run the script itself. The tests build both programs with
+`-DDEADMAN_TESTING`, which lets the environment set their directories
+and the time, and run them through simulated days, with a stand-in for
+sendmail. They need only a C compiler and a shell. On OpenBSD, the programs run under `pledge` and `unveil` as
 they would in use, so the tests also catch anything those forbid; on
 other systems, where `pledge` and `unveil` are no-ops, they cannot.
 Release builds contain none of the testing code.
