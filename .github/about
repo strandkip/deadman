@@ -1,0 +1,12 @@
+# What this repository is and where it stands, for its GitHub
+# description and topics and for https://github.com/strandkip. Keep it
+# true: change it in the same pull request as the work that changes it.
+# The keys are described in tools/profile in strandkip/conventions.
+rank: 10
+description: A dead man's switch for OpenBSD: jobs ping a URL, and mail goes out when the pings stop. Built from httpd, slowcgi, cron and smtpd.
+state: working
+note: OpenBSD port submitted; debate about philosophy of ownership and rights of redistribution underway.
+agents: a dead man's switch (heartbeat monitor) for OpenBSD, built from
+agents: httpd, slowcgi, cron and smtpd; the core of what healthchecks.io
+agents: does, with mail as the only alert. A port for OpenBSD's ports
+agents: tree has been offered.
