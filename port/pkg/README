@@ -20,7 +20,8 @@ record DNS only: the CDN's proxy would see every token.
 
 httpd will not load a TLS server whose certificate does not exist yet, so
 first get a certificate for the name with acme-client(1), using a server
-on port 80 like the first one in /etc/examples/httpd.conf. Then add a
+on port 80 like the first one in /etc/examples/httpd.conf, but with
+"no log" in its "location *", beside the redirect to https. Then add a
 server for the pings to /etc/httpd.conf, and reload httpd:
 
 	server "deadman.example.org" {
@@ -45,7 +46,8 @@ server was made from it before then, add "no log" and reload httpd, remove
 the old logs, rotated copies included, and if anyone who should not have a
 token could have read them, replace those checks' tokens in
 ${SYSCONFDIR}/deadman.conf with new ones from "deadman token", and change
-the URLs their jobs ping.
+the URLs their jobs ping. The server on port 80 needs "no log" too, since a
+job given the http address by mistake sends its token there.
 
 acme-client exits 2 when there is nothing to renew, so renew from
 /etc/daily.local rather than behind cron's -n flag:

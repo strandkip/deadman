@@ -186,7 +186,8 @@ And some things about the surroundings:
   unless its `location` says `no log`. The example server lacked that
   until 29 December 2026; the README's "Keeping tokens out of the web
   log" says what to do about a server made from it. Any new example must
-  keep it.
+  keep it. The redirect on port 80 needs it too: a ping sent to the
+  `http` address has its token in the path all the same.
 - Base has no curl and no git. ftp(1) fetches HTTPS (`ftp -V -o - URL`);
   git comes from packages.
 - httpd will not load a TLS server whose certificate does not exist yet,

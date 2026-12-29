@@ -102,7 +102,10 @@ On OpenBSD, as root where it says `doas`:
 
    - in `/etc/httpd.conf`, a server for the name on port 80, for
      acme-client's challenges, like the first one in
-     `/etc/examples/httpd.conf`; then `doas rcctl reload httpd`;
+     `/etc/examples/httpd.conf`, but with `no log` in its `location *`,
+     beside the redirect to https: a job given the `http` address by
+     mistake would otherwise leave its token in the access log. Then
+     `doas rcctl reload httpd`;
    - in `/etc/acme-client.conf`, a `domain` block for the name, like the
      one in `/etc/examples/acme-client.conf`; then
      `doas acme-client -v deadman.example.org`;
@@ -184,7 +187,8 @@ Then install 1.1, take the deadman line out of root's crontab with
 Until 29 December 2026 the example server in `deadman.cgi(8)` left
 httpd's logging on, so the access log of a server made from it holds
 the token of every ping. If yours was, add `no log` to its `/ping/*`
-location, as the example now has it, and `doas rcctl reload httpd`.
+location, as the example now has it, and to the redirect in the name's
+server on port 80, and `doas rcctl reload httpd`.
 Then remove the old logs, rotated copies included. If anyone who should
 not have a token could have read them, replace those checks' tokens in
 `/etc/deadman.conf` with new ones from `deadman token`, and change the
