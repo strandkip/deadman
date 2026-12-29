@@ -187,9 +187,11 @@ Then install 1.1, take the deadman line out of root's crontab with
 Until 29 December 2026 the example server in `deadman.cgi(8)` left
 httpd's logging on, so the access log of a server made from it holds
 the token of every ping. If yours was, add `no log` to its `/ping/*`
-location, as the example now has it, and to the redirect in the name's
-server on port 80, and `doas rcctl reload httpd`.
-Then remove the old logs, rotated copies included. If anyone who should
+location, as the example now has it. The name's server on port 80, if it
+was made from httpd's own example, logs the tokens of pings sent to the
+`http` address: add `no log` beside its redirect. Then, for either,
+`doas rcctl reload httpd`.
+Remove the old logs, rotated copies included. If anyone who should
 not have a token could have read them, replace those checks' tokens in
 `/etc/deadman.conf` with new ones from `deadman token`, and change the
 URLs their jobs ping. The next run removes the old tokens' ping files,
