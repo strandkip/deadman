@@ -30,6 +30,7 @@ server for the pings to /etc/httpd.conf, and reload httpd:
 			key "/etc/ssl/private/deadman.example.org.key"
 		}
 		location "/ping/*" {
+			no log
 			fastcgi socket "/run/slowcgi.sock"
 			root "/cgi-bin/deadman.cgi"
 		}
@@ -37,6 +38,9 @@ server for the pings to /etc/httpd.conf, and reload httpd:
 			block return 404
 		}
 	}
+
+The tokens are part of the path, and "no log" keeps them out of httpd's
+access log.
 
 acme-client exits 2 when there is nothing to renew, so renew from
 /etc/daily.local rather than behind cron's -n flag:

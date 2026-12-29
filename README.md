@@ -179,6 +179,16 @@ doas chmod 0640 /etc/deadman.conf
 Then install 1.1, take the deadman line out of root's crontab with
 `doas crontab -e`, and give `_deadman` its crontab as in step 5.
 
+## Keeping tokens out of the web log
+
+Until 29 December 2026 the example server in `deadman.cgi(8)` left
+httpd's logging on, so the access log of a server made from it holds
+the token of every ping. If yours was, add `no log` to its `/ping/*`
+location, as the example now has it, and `doas rcctl reload httpd`.
+Then remove the old logs, rotated copies included. If anyone who should
+not have a token could have read them, give those checks new tokens
+with `deadman token`.
+
 ## Pinging
 
 From the end of a job, with `ftp(1)` on OpenBSD or `curl(1)` elsewhere:
