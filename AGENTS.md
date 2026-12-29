@@ -182,6 +182,11 @@ is skipped there.
 
 And some things about the surroundings:
 
+- httpd logs the path of every request, and so every ping's token,
+  unless its `location` says `no log`. The example server lacked that
+  until 29 December 2026; the README's "Keeping tokens out of the web
+  log" says what to do about a server made from it. Any new example must
+  keep it.
 - Base has no curl and no git. ftp(1) fetches HTTPS (`ftp -V -o - URL`);
   git comes from packages.
 - httpd will not load a TLS server whose certificate does not exist yet,
