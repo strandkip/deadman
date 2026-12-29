@@ -40,7 +40,12 @@ server for the pings to /etc/httpd.conf, and reload httpd:
 	}
 
 The tokens are part of the path, and "no log" keeps them out of httpd's
-access log.
+access log. This file's example lacked it until 29 December 2026. If your
+server was made from it before then, add "no log" and reload httpd, remove
+the old logs, rotated copies included, and if anyone who should not have a
+token could have read them, replace those checks' tokens in
+${SYSCONFDIR}/deadman.conf with new ones from "deadman token", and change
+the URLs their jobs ping.
 
 acme-client exits 2 when there is nothing to renew, so renew from
 /etc/daily.local rather than behind cron's -n flag:
