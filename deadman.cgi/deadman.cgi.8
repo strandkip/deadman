@@ -111,6 +111,10 @@ server "deadman.example.org" {
 keeps the tokens, which are part of the path, out of
 the access log of
 .Xr httpd 8 .
+Pings then leave no line there; the time of each check's last one is in
+the output of
+.Xr deadman 8 Ns 's
+.Cm status .
 .Sh SEE ALSO
 .Xr deadman.conf 5 ,
 .Xr deadman 8 ,

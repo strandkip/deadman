@@ -186,8 +186,10 @@ httpd's logging on, so the access log of a server made from it holds
 the token of every ping. If yours was, add `no log` to its `/ping/*`
 location, as the example now has it, and `doas rcctl reload httpd`.
 Then remove the old logs, rotated copies included. If anyone who should
-not have a token could have read them, give those checks new tokens
-with `deadman token`.
+not have a token could have read them, replace those checks' tokens in
+`/etc/deadman.conf` with new ones from `deadman token`, and change the
+URLs their jobs ping. The next run removes the old tokens' ping files,
+and from then on the old URLs get a 404.
 
 ## Pinging
 
